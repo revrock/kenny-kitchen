@@ -683,7 +683,7 @@ var blinkT=null;
 function startBlink(){clearInterval(blinkT);blinkT=setInterval(function(){Array.prototype.forEach.call(document.querySelectorAll(".scene image[data-pose='idle']"),function(im){im.setAttribute("href",KP+"blink.webp");setTimeout(function(){im.setAttribute("href",KP+"idle.webp");},170);});},2600);}
 startBlink();
 
-var MEAT="#7A3A2C",CHILI="#7C2E24",GUAC="#8FA84A",CHEESE="#F2C14E",POTATO="#F3ECDA",CHK="#C99A5B",PORK="#C67B5A",ONION="#F0E6E8",RICE="#F0E8D2",BEANS="#6B4A2E",TOMATO="#C0392B";
+var MEAT="#7A3A2C",CHILI="#7C2E24",GUAC="#8FA84A",CHEESE="#F2C14E",POTATO="#F3ECDA",CHK="#C99A5B",PORK="#C67B5A",ONION="#F0E6E8",RICE="#F0E8D2",BEANS="#6B4A2E",TOMATO="#C0392B",SWEET="#E8873A";
 
 function st(title,kenny,real,cook,scene,opts){opts=opts||{};return {title:title,kenny:kenny,real:real,cook:cook,scene:scene,dur:opts.dur,timer:opts.timer,timerLbl:opts.timerLbl,sizzle:opts.sizzle};}
 
@@ -765,6 +765,15 @@ var RECIPES=[
   st("Rise and Shine, Grill","Wakey wakey, grill! We've got spuds to bake.","Traeger to <b>400&#176;F</b>.",15,ACT.fireup(),{dur:"~10 min"}),
   st("Crispy Skin Bake","No foil! Let that skin get crispy and happy.","Straight on the grate ~1 hr until a probe slides in easy (~205&#176;F).",80,ACT.smokewait(POTATO),{dur:"~1 hr",timer:3600,timerLbl:"Bake"}),
   st("Load the Spud","Butter, cheese, all the things! Go wild.","Rest 5 min, cut a cross, fluff, and load your toppings.",100,ACT.serve('plate',POTATO),{dur:"Dig in!"})
+ ]},
+ {id:"sweetpotato",name:"🍠 Sweet Potato Casserole",meter:"🍠 Casserole Meter",steps:[
+  st("Sweet Potato Sauna","Poke, poke, poke! Into the hot box you go.","Oven to <b>400&#176;F</b>. Poke <b>4 medium sweet potatoes</b> all over and set them on a foil-lined sheet. Roast about <b>1 hr</b>, until a knife slides in easy. Halve them and let them cool.",10,ACT.smokewait(SWEET),{dur:"~1 hr",timer:3600,timerLbl:"Roast"}),
+  st("Bacon Bits Boogie","Sizzle sizzle! I'm only supervising. Promise.","Chop <b>4 slices thick-cut bacon</b>. Cook over medium until crisp, then drain on paper towels.",25,ACT.stir(MEAT),{dur:"~8 min",sizzle:true}),
+  st("Pecan Party Mix","Sweet, salty, spicy. Everybody's invited!","Stir <b>&#190; cup brown sugar</b>, <b>&#8531; cup flour</b>, <b>1&#189; cups chopped pecans</b>, <b>6 tbsp melted butter</b>, <b>cayenne</b>, <b>2 tbsp chopped sage</b> and a little rosemary. Fold in the bacon. Mike goes past <b>1 tsp cayenne</b>. Start at &#189; tsp for a mild table.",40,ACT.whisk(SWEET),{dur:"5 min"}),
+  st("Mash Bash","Smoosh! The orangest mash in the whole kitchen.","Oven down to <b>350&#176;F</b>. Scoop the potatoes out of their skins and mash smooth. Feeding a baby? Pull out some plain mash now. Then mix in <b>&#190; cup brown sugar</b>, <b>2 tsp vanilla</b>, <b>1 tsp cinnamon</b>, <b>&#188; cup milk</b>, <b>4 tbsp melted butter</b>, <b>2 beaten eggs</b>, <b>bourbon</b> and a big pinch of salt. If you pour more than &#188; cup bourbon, cut the milk to match.",60,ACT.stir(SWEET),{dur:"10 min"}),
+  st("Tuck It In","A cozy pecan blanket. Nighty night, casserole.","Spread the mash in a buttered <b>9x13 dish</b>. Scatter the pecan topping edge to edge. Making it ahead? Cover and chill up to <b>2 days</b>.",75,ACT.season(SWEET),{dur:"3 min"}),
+  st("Golden Hour","I can smell the bourbon from here. Is it done yet?","Bake at <b>350&#176;F</b> for <b>35&#8211;40 min</b>, until the pecans are golden. Straight from the fridge, add about 10 min.",92,ACT.smokewait(SWEET),{dur:"35–40 min",timer:2100,timerLbl:"Bake"}),
+  st("Flaky Finish","Ta-da! Save me the crunchy corner.","Rest <b>10 min</b>, finish with a pinch of flaky salt, and serve warm. Adapted from Half Baked Harvest, with Mike's extra bourbon and heat.",100,ACT.serve('bowl',SWEET),{dur:"Dig in!"})
  ]},
  {id:"rice",name:"🍚 Cilantro Lime Rice",meter:"🍚 Rice Meter",steps:[
   st("Rinse-a-Roo","Rinse till it's clear. Splish, splash, sparkle!","Rinse <b>1 cup rice</b> under cold water until it runs mostly clear.",10,ACT.stir(RICE),{dur:"2 min"}),
@@ -1043,7 +1052,7 @@ var F={
 
 /* ---------- CONTENTS inside vessels ---------- */
 function CONT(key,cx,cy,rx,ry){
- var M={marinade:["#C88A2E",["#4E9A40","#F7D84A"]],water:["#BFE3F0",null],boil:["#BFE3F0",null],oil:["#F2C14E",null],rice:["#F5EEDC",["#FFFFFF"]],ricewater:["#E8EEF0",["#FFFFFF"]],refried:["#7A5236",null],refriedcheese:["#7A5236",["#F2C14E"]],blackbeans:["#2E2624",["#4A3A36"]],chili:["#7C2E24",["#5A1E16","#B8452E"]],chilihab:["#7C2E24",["#F07A1A","#5A1E16"]],gravy:["#6B3F25",null],wine:["#6E1F2A",["#F07A1A","#9CCB5A"]],sauce:["#5A1A1E",null],guacmash:["#9DBA4A",["#C9DE7A"]],guac:["#8FA84A",["#F6EFE6","#3F8A2E"]],pico:["#D9432F",["#F6EFE6","#3F8A2E"]],dressing:["#E5C36B",null],yogurt:["#FBF7EE",["#59A23A"]],eggs:["#F7D64A",["#FBEA8A"]],batter:["#F2C14E",["#F7DE8E","#3F8A2E"]],dough:["#F2D7A0",null],cheesesauce:["#F2B33C",null],mac:["#F2B33C",["#F7D27A"]],panko:["#F0E8D2",["#D8C9A0"]],meatmix:["#B0645A",["#F6EFE6"]],tacomeat:["#6E3B2A",["#9A5A3A"]],ground:["#7A4030",["#9A5A3A"]],broth:["#B07A3A",["#F6EFE6"]],onionbroth:["#9A6A3A",["#F6EFE6"]],garlicbeans:["#EDE3CC",["#59A23A"]],chipotle:["#8A2E1E",null],adobo:["#A8321E",null],chilepuree:["#7A1F18",null],bbqchicken:["#C9864A",["#6E1E14"]],chicken:["#E3B98A",null],salad:["#7FBF4A",["#F3E6C8","#9CCB5A","#E3C27A"]],saladmix:["#E3C9A0",["#9CCB5A","#9C3E6E","#E3C27A"]],consomme:["#B5432A",null],birria:["#9A2E1E",["#6E1E14"]],pizzasauce:["#C0392B",null],glaze:["#8A2A1A",null],ramen:["#B0703A",["#F2D98A","#F7E7B0"]],ramenslaw:["#B0703A",["#F2D98A","#9CCB5A","#F08A2E"]]};
+ var M={marinade:["#C88A2E",["#4E9A40","#F7D84A"]],water:["#BFE3F0",null],boil:["#BFE3F0",null],oil:["#F2C14E",null],rice:["#F5EEDC",["#FFFFFF"]],ricewater:["#E8EEF0",["#FFFFFF"]],refried:["#7A5236",null],refriedcheese:["#7A5236",["#F2C14E"]],blackbeans:["#2E2624",["#4A3A36"]],chili:["#7C2E24",["#5A1E16","#B8452E"]],chilihab:["#7C2E24",["#F07A1A","#5A1E16"]],gravy:["#6B3F25",null],wine:["#6E1F2A",["#F07A1A","#9CCB5A"]],sauce:["#5A1A1E",null],guacmash:["#9DBA4A",["#C9DE7A"]],guac:["#8FA84A",["#F6EFE6","#3F8A2E"]],pico:["#D9432F",["#F6EFE6","#3F8A2E"]],dressing:["#E5C36B",null],yogurt:["#FBF7EE",["#59A23A"]],eggs:["#F7D64A",["#FBEA8A"]],batter:["#F2C14E",["#F7DE8E","#3F8A2E"]],dough:["#F2D7A0",null],cheesesauce:["#F2B33C",null],mac:["#F2B33C",["#F7D27A"]],panko:["#F0E8D2",["#D8C9A0"]],meatmix:["#B0645A",["#F6EFE6"]],tacomeat:["#6E3B2A",["#9A5A3A"]],ground:["#7A4030",["#9A5A3A"]],broth:["#B07A3A",["#F6EFE6"]],onionbroth:["#9A6A3A",["#F6EFE6"]],garlicbeans:["#EDE3CC",["#59A23A"]],chipotle:["#8A2E1E",null],adobo:["#A8321E",null],chilepuree:["#7A1F18",null],bbqchicken:["#C9864A",["#6E1E14"]],chicken:["#E3B98A",null],salad:["#7FBF4A",["#F3E6C8","#9CCB5A","#E3C27A"]],saladmix:["#E3C9A0",["#9CCB5A","#9C3E6E","#E3C27A"]],consomme:["#B5432A",null],birria:["#9A2E1E",["#6E1E14"]],pizzasauce:["#C0392B",null],glaze:["#8A2A1A",null],sweetmash:["#E8873A",["#F2A65A"]],pecantop:["#8A5A32",["#C98A4A","#5A3A1E"]],ramen:["#B0703A",["#F2D98A","#F7E7B0"]],ramenslaw:["#B0703A",["#F2D98A","#9CCB5A","#F08A2E"]]};
  var m=M[key]||["#C99A5B",null];var s="<ellipse class='swirl' cx='"+cx+"' cy='"+cy+"' rx='"+rx+"' ry='"+ry+"' fill='"+m[0]+"'/>";
  if(m[1]){for(var i=0;i<9;i++){var a=i*2.39;s+="<circle class='swirl' cx='"+(cx+Math.cos(a)*rx*.6).toFixed(1)+"' cy='"+(cy+Math.sin(a)*ry*.5).toFixed(1)+"' r='"+(1.4+(i%3)*.5)+"' fill='"+m[1][i%m[1].length]+"'/>";}}
  if(key==='oil'||key==='boil'||key==='water'){for(var j=0;j<4;j++){s+="<circle class='bub' cx='"+(cx-rx*.6+j*rx*.4).toFixed(1)+"' cy='"+(cy-1)+"' r='"+(1.6+j%2)+"' fill='#ffffffcc' style='animation-delay:"+(j*.45)+"s'/>";}}
@@ -1226,6 +1235,14 @@ var SCN={
   {p:'dial',m:['traeger',69],x:[['russets',248]]},
   {p:'wait',k:'thermo',m:['grill',108,{on:['russets'],smoke:1}],x:[['probe',264]]},
   {p:'serve',k:'wink',s:'potato'}],
+ sweetpotato:[
+  {p:'wait',k:'timer',m:['oven',112,{on:['russets'],t:'400'}]},
+  {p:'stir',m:['skillet',118,{c:'tacomeat'}],x:[['bacon',250]],fx:['steam@118']},
+  {p:'whisk',m:['bowl',92,{c:'pecantop'}],x:[['butter',230],['shaker',262]]},
+  {p:'stir',k:'pour',m:['bowl',118,{c:'sweetmash'}],x:[['eggs',226],['bottle',258,'#B5712A']]},
+  {p:'season',k:'sprinkle',m:['casserole',96,{c:'pecantop'}],fx:['bits@104@#8A5A32']},
+  {p:'wait',k:'doze',m:['oven',112,{on:['macdish'],t:'350'}]},
+  {p:'serve',k:'proud',s:['bowl','#E8873A','#8A5A32']}],
  rice:[
   {p:'stir',k:'card',m:['bowl',118,{c:'ricewater'}],x:[['box',248,'#F5EEDC','RICE']]},
   {p:'peek',m:['pot',130,{c:'boil'}],fx:['steam@130']},
@@ -1437,7 +1454,7 @@ var PAW="<svg class='paw' viewBox='0 0 24 24'><ellipse cx='12' cy='15' rx='6' ry
 function renderPaws(){var steps=RECIPES[ridx].steps;document.getElementById("paws").innerHTML=steps.map(function(s,i){return PAW.replace("paw",i<=cur?"paw on":"paw");}).join("");}
 var GEMO={"Mains":"🍽️","Sides & Staples":"🥄","Sauces & Salsas":"🥑","Desserts":"🍪"};
 var SOON=["Desserts"];
-var GROUPS=[["Mains",["asada","barbacoa","quesabirria","carnitas","walkingtacos","breakfasttacos","burgers","filet","ribeye","harissa","cacio","salad","chili","cornbreadchili","pulledpork","shortribs","chicken","crockchicken","meatloaf","potroast","turkey"]],["Sides & Staples",["smokedbeans","sprouts","greenbeans","whitebeans","garlicbutter","freshpasta","rice","beans","mac","potatoes","crazybread"]],["Sauces & Salsas",["guac","pico"]]];
+var GROUPS=[["Mains",["asada","barbacoa","quesabirria","carnitas","walkingtacos","breakfasttacos","burgers","filet","ribeye","harissa","cacio","salad","chili","cornbreadchili","pulledpork","shortribs","chicken","crockchicken","meatloaf","potroast","turkey"]],["Sides & Staples",["smokedbeans","sprouts","greenbeans","whitebeans","garlicbutter","freshpasta","rice","beans","mac","potatoes","sweetpotato","crazybread"]],["Sauces & Salsas",["guac","pico"]]];
 function splitName(n){var m=n.match(/^(\S+)\s+(.*)$/);return m?{e:m[1],t:m[2]}:{e:"🍽️",t:n};}
 function renderPicker(){var nm=splitName(RECIPES[ridx].name);document.getElementById("picker").innerHTML="<span class='pb-emoji'>"+nm.e+"</span><span class='pb-txt'><span class='pb-lbl'>Now cooking</span><span class='pb-name'>"+nm.t+"</span></span><span class='pb-go'>Change ▾</span>";}
 function menuCard(i){var r=RECIPES[i],nm=splitName(r.name);var hit=MHIT[i]&&MHIT[i].length?"<span class='rc-hit'>🧺 "+MHIT[i].slice(0,2).join(", ")+"</span>":"";return "<button class='rc"+(i===ridx?" on":"")+"' data-i='"+i+"'><span class='rc-e'>"+nm.e+"</span><span class='rc-n'>"+nm.t+"</span>"+hit+"<span class='rc-s'>"+r.steps.length+" steps</span></button>";}
@@ -1729,6 +1746,27 @@ potatoes:{serves:4,items:[
  [0.5,"cup","sour cream"],
  [1,"cup","shredded cheddar"],
  [2,"tbsp","chives, sliced"]
+]},
+sweetpotato:{serves:8,items:[
+ [4,"","medium sweet potato|medium sweet potatoes"],
+ [0.75,"cup","brown sugar"],
+ [2,"tsp","vanilla extract"],
+ [1,"tsp","cinnamon"],
+ [0.25,"cup","whole milk"],
+ [4,"tbsp","salted butter, melted"],
+ [2,"","large egg, beaten|large eggs, beaten"],
+ [[3,4],"tbsp","bourbon"],
+ [null,"","Kosher salt"],
+ {h:"Bacon pecan topping"},
+ [4,"","slice thick-cut bacon, chopped|slices thick-cut bacon, chopped"],
+ [0.75,"cup","brown sugar"],
+ [1/3,"cup","all-purpose flour"],
+ [1.5,"cup","raw pecans, roughly chopped"],
+ [6,"tbsp","salted butter, melted"],
+ [[1,1.5],"tsp","cayenne pepper"],
+ [2,"tbsp","fresh sage, chopped"],
+ [[1,2],"tsp","fresh rosemary, chopped (optional)"],
+ [null,"","Flaky sea salt, for serving"]
 ]},
 rice:{serves:4,items:[
  [1,"cup","long-grain white rice"],
